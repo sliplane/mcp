@@ -51,12 +51,17 @@ auth = RemoteAuthProvider(
     resource_name="Sliplane MCP Server",
 )
 
+SERVER_INSTRUCTIONS = (
+    Path(__file__).parent.joinpath("server_instructions.md").read_text(encoding="utf-8")
+)
+
 openapi_spec = httpx.get("https://ctrl.sliplane.io/spec.json").json()
 
 mcp = FastMCP.from_openapi(
     openapi_spec=openapi_spec,
     client=client,
     name="Sliplane API MCP Server",
+    instructions=SERVER_INSTRUCTIONS,
     auth=auth,
     mcp_component_fn=annotate_openapi_component,
 )
@@ -76,7 +81,7 @@ SLIPLANE_GUIDE = (
     )
 )
 def sliplane_guide() -> str:
-    """Comprehensive guide explaining how Sliplane works as a platform - the mental model, architecture, and key behaviors."""
+    """Comprehensive guide to the Sliplane platform: app hosting (servers, services, networking, volumes), managed PostgreSQL, and Object Storage - the mental model, key behaviors, limits, and pricing."""
     return SLIPLANE_GUIDE
 
 
