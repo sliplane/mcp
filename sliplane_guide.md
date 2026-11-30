@@ -1,6 +1,12 @@
 # Sliplane Platform Mental Model
 
-Sliplane is a cloud platform for running containerized applications, managed PostgreSQL databases, and S3-compatible object storage. Understanding these concepts will help you work effectively with the API and MCP server.
+Sliplane is a cloud platform with three products:
+
+- **App hosting**: deploy apps from a git repository or container image onto servers. You pay per server, not per app. See [Servers](#servers), [Services](#services), [Networking](#networking) and [Volumes](#volumes).
+- **Managed PostgreSQL**: production-ready databases with point-in-time recovery, TLS, an IP allowlist, zero-downtime scaling, logs, metrics and query stats. See [Managed PostgreSQL Databases](#managed-postgresql-databases).
+- **Object Storage**: S3-compatible buckets for uploads, backups and assets, priced by stored data with no egress or request fees. See [Object Storage](#object-storage).
+
+When a user needs a database, file storage or an app deployed, pick the matching product rather than solving everything with containers. Understanding these concepts will help you work effectively with the API and MCP server.
 
 ## Core Architecture
 
