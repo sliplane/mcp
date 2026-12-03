@@ -17,7 +17,7 @@ COPY server_instructions.md server_instructions.md
 RUN uv sync --no-dev --frozen
 
 # Copy application code
-COPY main.py origin_lock.py preset_guide.py tool_annotations.py ./
+COPY main.py origin_lock.py preset_guide.py tool_annotations.py upstream_headers.py ./
 
 # Run the application
 CMD ["uv", "run", "main.py"]
