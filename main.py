@@ -4,7 +4,6 @@ from pathlib import Path
 import httpx
 from fastmcp import FastMCP
 from fastmcp.server.auth import AccessToken, RemoteAuthProvider, TokenVerifier
-from fastmcp.server.dependencies import get_http_headers
 from mcp.types import ToolAnnotations
 from starlette.middleware import Middleware
 from starlette.requests import Request
@@ -13,6 +12,7 @@ from starlette.responses import PlainTextResponse
 from origin_lock import OriginLock
 from preset_guide import get_preset_guide
 from tool_annotations import annotate_openapi_component
+from upstream_headers import set_upstream_headers
 
 
 MCP_BASE_URL = os.getenv("SLIPLANE_MCP_BASE_URL", "https://mcp.sliplane.io")
@@ -29,18 +29,10 @@ class PassthroughTokenVerifier(TokenVerifier):
         return None
 
 
-async def forward_authorization(request: httpx.Request) -> None:
-    headers = get_http_headers(include={"authorization", "x-organization-id"})
-    if auth := headers.get("authorization"):
-        request.headers["Authorization"] = auth
-    if org := headers.get("x-organization-id"):
-        request.headers["X-Organization-ID"] = org
-
-
 client = httpx.AsyncClient(
     base_url="https://ctrl.sliplane.io/v0",
     timeout=60.0,
-    event_hooks={"request": [forward_authorization]},
+    event_hooks={"request": [set_upstream_headers]},
 )
 
 auth = RemoteAuthProvider(
