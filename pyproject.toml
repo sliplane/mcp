@@ -5,5 +5,5 @@ requires-python = ">=3.12"
 license = "MIT"
 dependencies = [
     "httpx[brotli]>=0.29.0",
-    "fastmcp>=4.2.6,<5.0.0",
+    "fastmcp>=4.2.7,<5.0.0",
 ]
